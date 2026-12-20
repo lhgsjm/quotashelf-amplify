@@ -7,7 +7,7 @@ export default function ExportButton({
   mode: string;
 }) {
   return (
-    <button
+    <button type="button"
       disabled={!items.length}
       onClick={() => {
         const link = document.createElement("a");

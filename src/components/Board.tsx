@@ -32,10 +32,10 @@ export function CountdownCard({
         {item.cycle !== "none" ? item.cycle : "One-time deadline"}
       </small>
       <div>
-        <button aria-label={"Edit " + item.name} onClick={() => edit(item.id)}>
+        <button type="button" aria-label={"Edit " + item.name} onClick={() => edit(item.id)}>
           Edit
         </button>
-        <button
+        <button type="button"
           aria-label={"Remove " + item.name}
           onClick={() => remove(item.id)}
         >

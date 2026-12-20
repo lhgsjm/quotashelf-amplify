@@ -1,10 +1,22 @@
 # QuotaShelf
 
-Workplace Efficiency · AWS Amplify Your Ideas · local phase 2
+Workplace Efficiency · AWS Amplify Your Ideas
+
+[Live demo](https://quotashelf.amplify.app) · [Repository](https://github.com/lhgsjm/quotashelf-amplify)
 
 A solo developer can lose track of a trial while juggling multiple provider consoles. QuotaShelf puts the next decision for each service on one screen. It uses manually entered dates and allowances. It cannot measure usage, cancel subscriptions or send background notifications.
 
-## Try it
+## Screenshots
+
+![QuotaShelf deadline board](docs/screenshots/board.png)
+
+*The board color-codes deadlines by urgency so you can see what needs attention first.*
+
+![QuotaShelf on a narrow screen](docs/screenshots/mobile.png)
+
+*The mobile layout keeps the shelf accessible on a phone.*
+
+## Local development
 
 Use Node 24 and npm in the repository root.
 
@@ -23,10 +35,6 @@ Open the localhost URL printed by Vite. No account or environment file is needed
 - JSON records require unique string id (up to 128 characters), name (60), allowance (80), expiry (YYYY-MM-DD, years 1900–9998) and cycle (none, monthly or yearly). Category accepts Other, Compute, Storage, Design or API. Older records default to Other. Extra fields are discarded.
 - Browser storage is local to the origin and profile. Clearing it deletes records. Use one tab at a time. Anyone sharing the profile can read both shelves. Keep secrets and account identifiers out.
 
-## Screenshot placeholders
-
-Pending local capture with fictional data only. Add docs/screenshots/board.png showing a filtered demo and docs/screenshots/mobile.png showing the monthly agenda at 375 px. Replace these notes with embedded images and descriptive alt text after review.
-
 ## Architecture and checks
 
 React 19 + TypeScript + Vite. App loads separate localStorage keys qs.v1.demo and qs.v1.personal. The seed factory generates sample dates. Pure calendar arithmetic in src/lib uses UTC day coordinates for local calendar labels. Components render projections and export a browser Blob. No external API is called by the app.
@@ -38,14 +46,9 @@ React 19 + TypeScript + Vite. App loads separate localStorage keys qs.v1.demo an
 
 CI runs checks on Node 24. The frontend TypeScript project excludes amplify/ intentionally. Those Gen 2 sketches have no installed backend dependencies or deployed resources.
 
-## Future Amplify Hosting release
+## Hosting and cost
 
-Only after approval and account setup, review account eligibility, budget and the current [Amplify pricing](https://aws.amazon.com/amplify/pricing/). Local AWS spend is $0. Hosted target is $0 conditional on applicable allowances for builds, storage and transfer. Track usage and set billing alerts. Alerts do not cap charges.
-
-1. Publish the reviewed main branch to a public GitHub repository with approval.
-2. In Amplify Hosting connect that repository and branch. Configure frontend-only hosting with Node 24. Override any inferred backend build. Use npm ci in preBuild and npm run build in build. Set artifact baseDirectory to dist and files to **/*.
-3. Review settings before starting the approved release. Verify HTTPS in a fresh profile, test demo isolation and export, and record the live URL.
-4. Optional sync is separate work. Install compatible Gen 2 backend and CLI dependencies, add a backend TypeScript project, review quotas and test owner isolation with two users in an approved sandbox. Configure the frontend client from generated outputs and migrate personal records only with consent. Keep demo offline.
+Amplify Hosting serves the static `dist/` output from `npm run build`. The hosting budget is **$0** on the free plan while builds, storage and transfer stay within applicable allowances. Check [Amplify pricing](https://aws.amazon.com/amplify/pricing/) and monitor usage. The app needs no database or backend services.
 
 ## Submission checklist
 

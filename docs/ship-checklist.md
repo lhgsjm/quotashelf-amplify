@@ -5,12 +5,12 @@ These eight checks organize the project materials in this repository. External s
 | # | Deliverable | Status | Evidence or next evidence location |
 |---|---|---|---|
 | 1 | Workplace Efficiency use case and working demo | Ready locally | README.md, src/seed/index.ts and src/App.tsx |
-| 2 | Refresh checks | Passed locally | package.json, src/lib/*.test.ts and results below |
-| 3 | Public source and license | Local only, publication needs approval | LICENSE and README.md. Add repository URL here after publication |
-| 4 | Live Amplify app and cost review | Pending account, budget and deployment approval | README.md hosting plan. Add verified HTTPS URL and usage review here |
-| 5 | Amplify skill evidence | Pending actual use | Record skill name, date, prompt, resulting change and redacted transcript here after authorized use |
-| 6 | Product screenshots | Placeholders only | README.md screenshot notes and planned docs/screenshots/board.png and mobile.png |
-| 7 | Demo video under three minutes | Script ready, recording and publication pending | [Walkthrough](demo-script.md). Add final duration and video URL here |
+| 2 | Reproducible frontend and checks | Passed locally | package.json, src/lib/*.test.ts and results below |
+| 3 | Public source and license | Published (2026-12-20) | https://github.com/lhgsjm/quotashelf-amplify (CI passing, 44 unit tests), LICENSE and README.md |
+| 4 | Live Amplify app and cost review | Live on Amplify Gen 3 (2026-12-20) | Production: https://quotashelf.amplify.app (deployment a7lsah1042, HTTP 200, ap-southeast-2); Preview: https://preview-kgbe--quotashelf.amplify.app (deployment eaxmowkyvw). AWS Free plan, zero paid resources, $0 hosting cost so far, $100 starting credits intact |
+| 5 | Amplify skill evidence | Recorded (2026-12-20) | [docs/deployment-log.md](deployment-log.md) — Agent Toolkit for AWS `aws-amplify` skill (Gen 3 route: `aws amplifygen3 create`/`deploy`) |
+| 6 | Product screenshots | Done (2026-12-20) | [docs/screenshots/board.png](screenshots/board.png) (1280x800) and [docs/screenshots/mobile.png](screenshots/mobile.png) (390x844), captured from live production |
+| 7 | Demo video under three minutes | Recording pack ready, recording/publication pending | [docs/video-pack/](video-pack/) narration (342 words, 2:53 target), shot list, recording checklist. Add final duration and video URL here |
 | 8 | Article and submission | Draft ready, publication and submission need approval | [Article](article-draft.md). Add verified links, published URL and submission receipt here |
 
 ## Phase 2 local verification

@@ -45,3 +45,25 @@ it("keeps collisions and original order", () => {
     "2027-01-02": items.slice(1),
   });
 });
+
+it.each([
+  ["2024-02-28", "2024-02-29"],
+  ["2024-02-29", "2025-02-28"],
+  ["2025-02-27", "2025-02-28"],
+  ["2025-02-28", "2026-02-28"],
+  ["2028-02-28", "2028-02-29"],
+  ["2028-02-29", "2029-02-28"],
+])("advances a yearly leap-day anchor after %s to %s", (base, expected) => {
+  expect(resetCycle("2024-02-29", "yearly", base)).toBe(expected);
+});
+
+it("alphabetizes a shared day and preserves ties without mutating input", () => {
+  const items: Item[] = ["Zoo", "Alpha", "Alpha"].map((name, i) => ({
+    id: String(i), name, expiry: "2028-02-29", allowance: "1", cycle: "none",
+  }));
+  const [z, first, second] = items;
+  expect(groupMonth(items, "2028-02")).toEqual({
+    "2028-02-29": [first, second, z],
+  });
+  expect(items).toEqual([z, first, second]);
+});

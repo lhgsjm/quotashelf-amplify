@@ -70,3 +70,48 @@ it.each([
     "Record 2",
   ),
 );
+
+it.each([
+  ["name", 60],
+  ["allowance", 80],
+  ["id", 128],
+] as const)("accepts %s at its length limit", (key, limit) => {
+  const record = { ...b, [key]: "x".repeat(limit) };
+  expect(readShelf(JSON.stringify([record]))).toEqual([record]);
+});
+
+it.each([
+  ["name", 61],
+  ["allowance", 81],
+  ["id", 129],
+] as const)("rejects an oversized %s in a later record", (key, length) => {
+  const record = { ...b, [key]: "x".repeat(length) };
+  expect(() => readShelf(JSON.stringify([a, record]))).toThrow(
+    "Record 2: invalid " + key + ".",
+  );
+});
+
+it.each([
+  ["Soonest", ["a", "c"]],
+  ["Latest", ["c", "a"]],
+  ["Name", ["c", "a"]],
+] as const)("applies %s ordering within filtered recurring results", (sort, ids) => {
+  const c = { ...a, id: "c", name: "Beta", expiry: "2025-01-03" };
+  const rows = visible([b, c, a], base, {
+    query: " CALLS ", category: "Other", level: "red", sort,
+  });
+  expect(rows.map((row) => row.id)).toEqual(ids);
+});
+
+it("edits only the selected ID after importing two deadlines for one service", () => {
+  const second = { ...b, name: a.name, allowance: "x".repeat(80) };
+  const records = readShelf(JSON.stringify([a, second]));
+  expect(records[1]).toEqual(second);
+  const edited = { ...second, allowance: "100 calls" };
+  expect(upsert(records, edited)).toEqual([records[0], edited]);
+});
+
+it("rejects the whole backup when a later allowance exceeds 80 characters", () => {
+  const raw = JSON.stringify([a, { ...b, allowance: "x".repeat(81) }]);
+  expect(() => readShelf(raw)).toThrow("Record 2: invalid allowance.");
+});

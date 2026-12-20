@@ -120,17 +120,17 @@ function Shelf({ mode }: { mode: string }) {
             ))}
           </select>
         </label>
-        <button onClick={() => filter(defaults)}>Clear filters</button>
+        <button type="button" onClick={() => filter(defaults)}>Clear filters</button>
       </section>
       <nav aria-label="Shelf actions">
-        <button
+        <button type="button"
           aria-pressed={!calendar}
           className={!calendar ? "active" : ""}
           onClick={() => view(false)}
         >
           Board
         </button>
-        <button
+        <button type="button"
           aria-pressed={calendar}
           className={calendar ? "active" : ""}
           onClick={() => view(true)}
@@ -172,7 +172,7 @@ function Shelf({ mode }: { mode: string }) {
           />
         </label>
         {mode === "demo" && (
-          <button
+          <button type="button"
             onClick={() => {
               if (confirm("Replace demo changes with fresh examples?"))
                 save(seed(base));
@@ -183,7 +183,7 @@ function Shelf({ mode }: { mode: string }) {
         )}
       </nav>
       <div role="alert">{message}</div>
-      <div className="counts">
+      <div className="counts" aria-live="polite" aria-atomic="true">
         {(["red", "yellow", "green"] as const).map((level, i) => (
           <strong key={level} className={level}>
             {
@@ -227,7 +227,7 @@ export default function App() {
     <main>
       <header>
         <b>▥ QuotaShelf</b>
-        <button onClick={() => switchTo(mode === "demo" ? "personal" : "demo")}>
+        <button type="button" onClick={() => switchTo(mode === "demo" ? "personal" : "demo")}>
           {mode === "demo" ? "Open personal shelf" : "Open judge demo"}
         </button>
       </header>

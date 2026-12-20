@@ -7,6 +7,7 @@ import {
   urgencyLevel,
 } from "./dates";
 export const categories = ["Other", "Compute", "Storage", "Design", "API"];
+/** Validate the entire backup before returning records with known fields only. */
 export function readShelf(raw: string): Item[] {
   let data: unknown;
   try {
@@ -56,6 +57,7 @@ export function readShelf(raw: string): Item[] {
   });
 }
 export const defaults = { query: "", category: "", level: "", sort: "Soonest" };
+/** Project resets from yesterday so items due today survive filtering and sorting. */
 export function visible(items: Item[], base: string, f = defaults) {
   const yesterday = shift(base, -1);
   const rows = items

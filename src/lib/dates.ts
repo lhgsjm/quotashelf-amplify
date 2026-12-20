@@ -34,7 +34,9 @@ export function moveMonth(first: string, n: number) {
   d.setUTCMonth(d.getUTCMonth() + n, 1);
   return iso(d);
 }
-// Original expiry is the anchor. Clamp short months without losing the anchor.
+/** Return the first reset strictly after base, or null for one-time items.
+ * Short months clamp the day for that occurrence only.
+ */
 export function resetCycle(anchor: string, cycle: Cycle, base = today()) {
   if (cycle === "none") return null;
   const start = parse(anchor),

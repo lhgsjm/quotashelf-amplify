@@ -21,10 +21,10 @@ export default function Calendar({
   return (
     <section>
       <nav aria-label="Calendar month">
-        <button onClick={() => set(moveMonth(first, -1))}>← Prev</button>
+        <button type="button" onClick={() => set(moveMonth(first, -1))}>← Prev</button>
         <b aria-live="polite">{first.slice(0, 7)}</b>
-        <button onClick={() => set(moveMonth(first, 1))}>Next →</button>
-        <button onClick={() => set(current)}>Today</button>
+        <button type="button" onClick={() => set(moveMonth(first, 1))}>Next →</button>
+        <button type="button" onClick={() => set(current)}>Today</button>
       </nav>
       {!Object.keys(groups).length && <p>No matching deadlines this month.</p>}
       <div className="month">

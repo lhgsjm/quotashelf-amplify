@@ -81,7 +81,7 @@ export default function EntryForm({
           ))}
         </select>
       </label>
-      <button className="active">
+      <button type="submit" className="active">
         {initial ? "Save changes" : "+ Add deadline"}
       </button>
       {initial && (
